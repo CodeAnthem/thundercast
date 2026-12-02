@@ -18,7 +18,7 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 | NDS architecture | `nds/docs/architecture.md` |
 | Scratch | `<product>/.wip/` (local; ISO matrix in `nds/.wip/TESTING.md`) |
 
-NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. ThunderCast-only demos are `utilities/demos/`.
+NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. ThunderCast-only demos are `utilities/demos/`. A `git archive` or GitHub source download omits both submodules and cannot install NDS.
 
 ## NDS layout
 

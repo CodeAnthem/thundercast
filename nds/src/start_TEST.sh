@@ -84,6 +84,7 @@ _start_fixture() {
         -e "s#^REPO_URL=.*#REPO_URL=file://${_start_fix}/origin.git#" \
         -e "s#^REPO_DIR=.*#REPO_DIR=${_start_dir}#" \
         -e "s#^RUNTIME_URL=.*#RUNTIME_URL=${url}#" \
+        -e 's#git -c core.hooksPath=/dev/null -c submodule.recurse=false#git -c core.hooksPath=/dev/null -c submodule.recurse=false -c protocol.file.allow=always#' \
         "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/nds/start.sh" >"$_start_fix/start.sh"
 }
 
@@ -284,5 +285,43 @@ suite_start_rejects_credential_url() {
     [[ $_start_err == *"must not contain credentials"* ]] || _start_fail "credential URL was accepted"
     [[ ! -e $_start_fix/marker ]] || _start_fail "credential URL started NDS"
     _start_ok "a credentialed runtime URL is refused"
+    _start_cleanup
+}
+
+suite_start_ignores_config_redirect() {
+    _start_bad=0
+    _start_fixture
+    mkdir -p -- "$_start_fix/home"
+    cat >"$_start_fix/home/.gitconfig" <<EOF
+[url "file://${_start_fix}/missing-foundry"]
+	insteadOf = ${_start_url}
+EOF
+    set +e
+    env HOME="$_start_fix/home" \
+        GIT_CONFIG_COUNT=1 \
+        GIT_CONFIG_KEY_0="url.file://${_start_fix}/missing-foundry.insteadOf" \
+        GIT_CONFIG_VALUE_0="$_start_url" \
+        bash "$_start_fix/start.sh" --no-exec >"$_start_fix/out" 2>"$_start_fix/err"
+    _start_rc=$?
+    set +e
+    _start_err=$(cat "$_start_fix/err")
+    [[ $_start_rc -eq 0 ]] || _start_fail "config redirect exited ${_start_rc}: ${_start_err}"
+    [[ $(git -C "$_start_dir/utilities/essentials" rev-parse HEAD) == "$_start_foundry_sha" ]] \
+        || _start_fail "config redirect changed the pin"
+    _start_ok "user and environment git config cannot redirect the runtime"
+    _start_cleanup
+}
+
+suite_start_refuses_local_url_rewrite() {
+    _start_bad=0
+    _start_fixture
+    _start_run --no-exec
+    git -C "$_start_dir" config --local "url.file://${_start_fix}/missing-foundry.insteadOf" "$_start_url"
+    _start_run --no-exec
+    [[ $_start_rc -eq 1 ]] || _start_fail "local insteadOf exited ${_start_rc}: ${_start_err}"
+    [[ $_start_err == *"rewrites repository URLs"* ]] || _start_fail "local insteadOf was not refused"
+    [[ $(git -C "$_start_dir/utilities/essentials" rev-parse HEAD) == "$_start_foundry_sha" ]] \
+        || _start_fail "local insteadOf refusal changed the pin"
+    _start_ok "a pre-seeded URL rewrite is refused and the pin stays"
     _start_cleanup
 }

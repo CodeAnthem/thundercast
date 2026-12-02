@@ -42,10 +42,29 @@ die() {
     exit 1
 }
 
-# Caller GIT_* vars would override git -C. Repo hooks must not run on a pre-seeded tree.
+# Caller GIT_* vars and the user config must not rewrite the hardcoded URLs.
+# Repo hooks must not run on a pre-seeded tree.
 git() {
     env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE \
+        -u GIT_CONFIG_COUNT -u GIT_CONFIG_PARAMETERS \
+        GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
         git -c core.hooksPath=/dev/null -c submodule.recurse=false "$@"
+}
+
+# A pre-seeded config can redirect a URL that the script otherwise hardcodes.
+refuse_url_rewrite() {
+    local repo="$1"
+    if ! git -C "$repo" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        return 0
+    fi
+    if git -C "$repo" config --local --get-regexp \
+        '^(url\..*\.insteadof|url\..*\.pushinsteadof|include\.path|includeif\..*\.path)$' \
+        >/dev/null 2>&1; then
+        die "Git config rewrites repository URLs" \
+            "Path: ${repo}" \
+            "Remove that rewrite and run this again" \
+            "This command will not follow it"
+    fi
 }
 
 # ----------------------------------------------------------------------------------
@@ -232,6 +251,8 @@ ensure_runtime() {
                 "Runtime URL is not the approved repository" \
                 "Recorded: ${recorded}" \
                 "Expected: ${RUNTIME_URL}"
+            refuse_url_rewrite "$REPO_DIR"
+            [[ ! -e $dir ]] || refuse_url_rewrite "$dir"
             git -C "$REPO_DIR" submodule sync -- "$RUNTIME_PATH" || die "Failed to sync the runtime URL"
             if ! git -C "$REPO_DIR" submodule update --init --checkout -- "$RUNTIME_PATH"; then
                 die "Failed to fetch the runtime library" \
@@ -280,6 +301,7 @@ update_repo() {
         "Path: ${REPO_DIR}" \
         "Origin: ${origin:-<none>}" \
         "Expected: ${REPO_URL}"
+    refuse_url_rewrite "$REPO_DIR"
 
     current=${ git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true; }
     [[ $current == "$TARGET_BRANCH" ]] || log INFO "Switching from ${current:-unknown} to ${TARGET_BRANCH}"
