@@ -2,8 +2,6 @@
 # Leak protection (keys, secrets, identity material)
 # --------------------------------------------------------------------------------------------------
 secrets/
-!nds/src/recipe/fixtures/restore/secrets/
-!nds/src/recipe/fixtures/restore/secrets/admin
 *.age
 *.pem
 *.key

@@ -148,7 +148,7 @@ _recipe_zip_end() {
 }
 
 suite_recipe() {
-    local got rc out a b mode gen_saved gen_n path tmp zip
+    local got rc out a b mode gen_saved gen_n path tmp zip restore
     _recipe_clear
 
     bts_section "Store"
@@ -385,9 +385,13 @@ suite_recipe() {
         bts_fail "locked value was '${got}' warns '${_warns[*]-}'"
     fi
     _recipe_clear
-    nds_recipe_loadFile R "${_RECIPE_FIX}/restore/nds-restore.recipe"
+    restore=$(mktemp -d)
+    mkdir -p "${restore}/secrets"
+    cp "${_RECIPE_FIX}/restore/nds-restore.recipe" "${restore}/nds-restore.recipe"
+    printf '%s\n' 'synthetic-fixture' > "${restore}/secrets/admin"
+    nds_recipe_loadFile R "${restore}/nds-restore.recipe"
     got=${ nds_recipe_get R ACCESS_ADMIN_PASSWORD_FILE; }
-    if [[ "$got" == "${_RECIPE_FIX}/restore/secrets/admin" ]]; then
+    if [[ "$got" == "${restore}/secrets/admin" ]]; then
         bts_pass "loadFile resolves a relative secret path against the recipe directory"
     else
         bts_fail "relative secret was '${got}'"
@@ -395,8 +399,8 @@ suite_recipe() {
     nds_test_session
     zip=$(mktemp --suffix=.zip)
     _recipe_zip_init "$zip"
-    _recipe_zip_add "${_RECIPE_FIX}/restore/nds-restore.recipe" nds-restore.recipe
-    _recipe_zip_add "${_RECIPE_FIX}/restore/secrets/admin" secrets/admin
+    _recipe_zip_add "${restore}/nds-restore.recipe" nds-restore.recipe
+    _recipe_zip_add "${restore}/secrets/admin" secrets/admin
     _recipe_zip_end
     _recipe_clear
     nds_recipe_loadFile R "$zip"
@@ -407,6 +411,7 @@ suite_recipe() {
     else
         bts_fail "zip secret was '${got}'"
     fi
+    rm -rf "$restore"
     rm -f "$zip" "$tmp"
     nds_test_session_drop
     _recipe_clear
