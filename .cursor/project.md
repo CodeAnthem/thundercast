@@ -4,8 +4,8 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 
 | Product | Maturity | Bash | VERSION | Tests |
 |---------|----------|------|---------|--------|
-| bashTestSuite | wip | 4.3+ | `utilities/bashTestSuite/VERSION` | `bash utilities/bashTestSuite/dev/selftest.sh` · `bash utilities/bashTestSuite/dev/shellcheck.sh` |
-| essentials | wip | 5.3+ | `utilities/essentials/VERSION` | `bash utilities/essentials/dev/selftest.sh` · `bash utilities/essentials/dev/shellcheck.sh` |
+| bashTestSuite | submodule, BashProbe v0.2.0 `cfe78164` | 4.3+ unverified; 5.2.37 and 5.3.0 verified upstream | `utilities/bashTestSuite/VERSION` | `bash utilities/bashTestSuite/dev/selftest.sh` · `bash utilities/bashTestSuite/dev/shellcheck.sh` |
+| essentials | submodule, BashFoundry v0.1.0 `1e75e1f6` | 5.3+ | `utilities/essentials/VERSION` | `bash utilities/essentials/dev/selftest.sh` · `bash utilities/essentials/dev/shellcheck.sh` |
 | NDS | wip | 5.3+ | `nds/src/VERSION` | `bash nds/dev/selftest.sh` · `bash nds/dev/shellcheck.sh` |
 | tcast | wip | 5.3+ | `tcast/VERSION` | `bash tcast/dev/selftest.sh` · `bash tcast/dev/shellcheck.sh` |
 | fleet toolkit | wip | portable unless noted | `fleet/toolkit/VERSION` | `bash fleet/dev/selftest.sh` · `bash fleet/dev/shellcheck.sh` |
@@ -15,9 +15,10 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 | ShellCheck helper | `.github/scripts/shellcheck-lib.sh` (lint install — not a test runner) |
 | Trust / curl entry | `docs/TRUST.md` · `nds/start.sh` |
 | NDS layout | this file, section "NDS layout" |
+| NDS architecture | `nds/docs/architecture.md` |
 | Scratch | `<product>/.wip/` (local; ISO matrix in `nds/.wip/TESTING.md`) |
 
-NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only.
+NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. ThunderCast-only demos are `utilities/demos/`.
 
 ## NDS layout
 
@@ -37,7 +38,7 @@ nds/src/
     pipeline/                pipeline.sh, confirm.sh, finish.sh
   recipe/                    the contract. No UI. No tools.
   wizard/                    interactive driver. ask.sh, askers/, git/
-  cook/                      birth from one sealed file. No TTY.
+  cook/                      birth is a phase runner (no plan_*.sh). No TTY.
   utilities/<name>/main.sh   tools
   actions/<name>/setup.sh    builtin recipe makers
 fleet/nds-actions/<name>/setup.sh

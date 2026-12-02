@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, master]
     paths:
+      - 'utilities/essentials'
+      - 'utilities/bashTestSuite'
+      - '.gitmodules'
       - 'utilities/bashTestSuite/**'
       - '.github/scripts/**'
       - '.shellcheckrc'
@@ -11,6 +14,9 @@ on:
   pull_request:
     branches: [main, master]
     paths:
+      - 'utilities/essentials'
+      - 'utilities/bashTestSuite'
+      - '.gitmodules'
       - 'utilities/bashTestSuite/**'
       - '.github/scripts/**'
       - '.shellcheckrc'
@@ -22,5 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
       - name: bashTestSuite shellcheck
         run: bash utilities/bashTestSuite/dev/shellcheck.sh
