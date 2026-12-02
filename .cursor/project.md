@@ -4,8 +4,8 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 
 | Product | Maturity | Bash | VERSION | Tests |
 |---------|----------|------|---------|--------|
-| bashTestSuite | submodule, BashProbe v0.2.0 `cfe78164` | 4.3+ unverified; 5.2.37 and 5.3.0 verified upstream | `utilities/bashTestSuite/VERSION` | `bash utilities/bashTestSuite/dev/selftest.sh` · `bash utilities/bashTestSuite/dev/shellcheck.sh` |
-| essentials | submodule, BashFoundry v0.1.0 `1e75e1f6` | 5.3+ | `utilities/essentials/VERSION` | `bash utilities/essentials/dev/selftest.sh` · `bash utilities/essentials/dev/shellcheck.sh` |
+| bashTestSuite | submodule, BashProbe v0.3.0 `bbfbd920` | 5.2.37 and 5.3.0 verified; 4.3 and 5.3.20 unverified | `utilities/bashTestSuite/VERSION` | `bash utilities/bashTestSuite/dev/selftest.sh` · `bash utilities/bashTestSuite/dev/shellcheck.sh` |
+| essentials | submodule, BashFoundry v0.2.0 `4b95ff24` | 5.3.0 verified; 5.2 and older unsupported | `utilities/essentials/VERSION` | `bash utilities/essentials/dev/selftest.sh` · `bash utilities/essentials/dev/shellcheck.sh` |
 | NDS | wip | 5.3+ | `nds/src/VERSION` | `bash nds/dev/selftest.sh` · `bash nds/dev/shellcheck.sh` |
 | tcast | wip | 5.3+ | `tcast/VERSION` | `bash tcast/dev/selftest.sh` · `bash tcast/dev/shellcheck.sh` |
 | fleet toolkit | wip | portable unless noted | `fleet/toolkit/VERSION` | `bash fleet/dev/selftest.sh` · `bash fleet/dev/shellcheck.sh` |
@@ -17,7 +17,7 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 | NDS layout | this file, section "NDS layout" |
 | Scratch | `<product>/.wip/` (local; ISO matrix in `nds/.wip/TESTING.md`) |
 
-NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. ThunderCast-only demos are `utilities/demos/`. A `git archive` or GitHub source download omits both submodules and cannot install NDS.
+NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. `utilities/demos/` are the interactive walkthroughs. They source `utilities/essentials/src/essentials.sh`. The short library examples stay in the BashFoundry repository. A `git archive` or GitHub source download omits both submodules and cannot install NDS.
 
 ## NDS layout
 

@@ -8,8 +8,8 @@
 
 _NDS_SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
-# shellcheck source=../../utilities/essentials/testEnvironment/testEnvironment.sh
-source "${_NDS_SRC_DIR}/../../utilities/essentials/testEnvironment/testEnvironment.sh"
+# shellcheck source=../../utilities/essentials/tests/support/testEnvironment.sh
+source "${_NDS_SRC_DIR}/../../utilities/essentials/tests/support/testEnvironment.sh"
 
 nds_test_boot() {
     essentials_test_load logger eventBus trapBridge importer ui chrome prompt scriptInfo task sessionDir || return 1

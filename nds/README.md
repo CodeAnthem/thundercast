@@ -46,3 +46,7 @@ sudo bash nds/dev/looptest.sh
 `looptest.sh` is opt-in. It needs passwordless sudo plus `losetup`, `sgdisk`, `cryptsetup`, `mkfs.ext4`, and `mkfs.vfat`, and it is not part of the self-test. On WSL, `sudo modprobe loop` may be required first.
 
 Requires Bash 5.3+.
+
+## Log directories
+
+BashFoundry refuses a log directory it does not trust. It does not adopt that directory and it does not delete it. A mode-644 log is refused. It is not chmodded and it is not deleted. Before pointing `LOG_ROOT` at an older directory, create a new private directory, or tighten the directory and the log files yourself. The library does not make that change.

@@ -59,4 +59,4 @@ if ! dev=$(sudo losetup -fP --show "$img"); then
     fi
 fi
 export NDS_LOOP_DEV="$dev"
-bash "$ROOT/utilities/bashTestSuite/main.sh" "$ROOT/nds/src/utilities/disk/disk_LOOP_TEST.sh"
+bash "$ROOT/utilities/bashTestSuite/src/main.sh" "$ROOT/nds/src/utilities/disk/disk_LOOP_TEST.sh"

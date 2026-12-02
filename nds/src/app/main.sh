@@ -36,8 +36,8 @@ _nds_load_essentials() {
         [UI_MODE]="auto"
     )
 
-    # shellcheck source=../../../utilities/essentials/essentials.sh
-    source "${app_dir}/../../../utilities/essentials/essentials.sh" \
+    # shellcheck source=../../../utilities/essentials/src/essentials.sh
+    source "${app_dir}/../../../utilities/essentials/src/essentials.sh" \
         && essentials_init "$@" \
         || { echo "[FATAL] - Failed to load essentials - abort"; exit 1; }
 }

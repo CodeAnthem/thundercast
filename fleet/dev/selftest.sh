@@ -25,4 +25,4 @@ export AGE SOPS
 export ROOT="$TOOLKIT"
 export TCAST_TOOLKIT_ROOT="$TOOLKIT"
 
-exec bash "${REPO}/utilities/bashTestSuite/main.sh" "${TOOLKIT}/tests" "$@"
+exec bash "${REPO}/utilities/bashTestSuite/src/main.sh" "${TOOLKIT}/tests" "$@"
