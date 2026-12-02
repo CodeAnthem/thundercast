@@ -15,7 +15,6 @@ Monorepo: `nds/` · `tcast/` · `fleet/` · `utilities/bashTestSuite` · `utilit
 | ShellCheck helper | `.github/scripts/shellcheck-lib.sh` (lint install — not a test runner) |
 | Trust / curl entry | `docs/TRUST.md` · `nds/start.sh` |
 | NDS layout | this file, section "NDS layout" |
-| NDS architecture | `nds/docs/architecture.md` |
 | Scratch | `<product>/.wip/` (local; ISO matrix in `nds/.wip/TESTING.md`) |
 
 NDS loads essentials from `nds/src/app/main.sh`. `nds/dev/selftest.sh` runs the NDS and fleet action suites only. `nds/start.sh` initializes only the BashFoundry submodule. BashProbe is a development submodule and is not initialized on a live install. ThunderCast-only demos are `utilities/demos/`. A `git archive` or GitHub source download omits both submodules and cannot install NDS.
@@ -38,7 +37,7 @@ nds/src/
     pipeline/                pipeline.sh, confirm.sh, finish.sh
   recipe/                    the contract. No UI. No tools.
   wizard/                    interactive driver. ask.sh, askers/, git/
-  cook/                      birth is a phase runner (no plan_*.sh). No TTY.
+  cook/                      birth from one sealed file. No TTY.
   utilities/<name>/main.sh   tools
   actions/<name>/setup.sh    builtin recipe makers
 fleet/nds-actions/<name>/setup.sh

@@ -8,8 +8,6 @@
 | `.cursor/project.md` | Durable project knowledge (layout, maturity, VERSION paths, tests) |
 | `**/.wip/` | Local scratch only; not shared policy or structure docs |
 
-If two of these, or any of them and the user, disagree about layout, a name, or what is current: stop, name both, and ask which to update. Do not pick one in order to keep editing.
-
 ## Rule placement
 
 | Kind | Location | Frontmatter |
