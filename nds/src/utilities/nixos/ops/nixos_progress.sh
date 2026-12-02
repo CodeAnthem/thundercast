@@ -13,13 +13,15 @@ declare -g _NIXOS_PROGRESS_PARTIAL=""
 declare -g _NIXOS_PROGRESS_OPENED=false
 declare -g _NIXOS_LOGGED_PID=""
 
-# trap.INT hook, priority 5. Kills the installer group. taskOnInt exits.
+# trap.INT hook, priority 5. Kills the installer group when its pid is set, then requests exit 130.
 nds_onInt() {
     local pid="${_NIXOS_LOGGED_PID:-}"
-    [[ -n "$pid" ]] || return 0
-    if ! kill -TERM -"$pid" 2>/dev/null; then
-        kill -TERM "$pid" 2>/dev/null || true
+    if [[ -n "$pid" ]]; then
+        if ! kill -TERM -"$pid" 2>/dev/null; then
+            kill -TERM "$pid" 2>/dev/null || true
+        fi
     fi
+    trapRequestExit 130
     return 0
 }
 

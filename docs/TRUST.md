@@ -19,7 +19,7 @@ This repository contains **no cluster secrets**, no private keys, and no org-spe
    curl -sSL https://raw.githubusercontent.com/CodeAnthem/thundercast/main/nds/start.sh | bash -s -- --no-exec
    ls /tmp/thundercast
    ```
-3. **Manual steps** — clone with `git clone --recurse-submodules` and run `sudo bash nds/src/app/main.sh` yourself when you are satisfied. A GitHub source archive or `git archive` omits submodule files, so it has no `utilities/essentials/essentials.sh` and is not an install source.
+3. **Manual steps** — clone with `git clone --recurse-submodules` and run `sudo bash nds/src/app/main.sh` yourself when you are satisfied. A GitHub source archive or `git archive` omits submodule files, so it has no `utilities/essentials/src/essentials.sh` and is not an install source.
 4. **CI** — the product workflows under `.github/workflows/` are disabled with `if: false`. They are not required checks. Run the product self-tests locally before opening a PR. Operator backlog: [nds/docs/TODO.md](../nds/docs/TODO.md).
 
 ## Forks and renamed repositories

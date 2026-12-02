@@ -7,4 +7,4 @@
 # ==================================================================================================
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-exec bash "$ROOT/utilities/bashTestSuite/main.sh" "$ROOT/nds/src" "$ROOT/fleet/nds-actions"
+exec bash "$ROOT/utilities/bashTestSuite/src/main.sh" "$ROOT/nds/src" "$ROOT/fleet/nds-actions"

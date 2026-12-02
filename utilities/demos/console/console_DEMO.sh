@@ -45,8 +45,8 @@ _demo_load() {
         [UI_MODE]="auto"
     )
 
-    # shellcheck source=../essentials.sh
-    source "${essentials}/essentials.sh"
+    # shellcheck source=../src/essentials.sh
+    source "${essentials}/src/essentials.sh"
     essentials_init
 }
 

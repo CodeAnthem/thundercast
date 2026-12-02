@@ -7,4 +7,4 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export TCAST_ROOT="${ROOT}/tcast"
-exec bash "${ROOT}/utilities/bashTestSuite/main.sh" "${TCAST_ROOT}" "$@"
+exec bash "${ROOT}/utilities/bashTestSuite/src/main.sh" "${TCAST_ROOT}" "$@"

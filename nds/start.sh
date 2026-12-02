@@ -15,11 +15,13 @@ REPO_URL=https://github.com/CodeAnthem/thundercast.git
 REPO_DIR=/tmp/thundercast
 ENTRY=nds/src/app/main.sh
 # Live installs need BashFoundry only. BashProbe is not initialized.
+# A gitlink checkout uses the current entry. A tracked legacy tree still has the old file.
 RUNTIME_PATH=utilities/essentials
-RUNTIME_ENTRY=utilities/essentials/essentials.sh
+RUNTIME_ENTRY=utilities/essentials/src/essentials.sh
+RUNTIME_LEGACY_ENTRY=utilities/essentials/essentials.sh
 RUNTIME_URL=https://github.com/CodeAnthem/bash-foundry.git
 
-readonly REPO_URL REPO_DIR ENTRY RUNTIME_PATH RUNTIME_ENTRY RUNTIME_URL
+readonly REPO_URL REPO_DIR ENTRY RUNTIME_PATH RUNTIME_ENTRY RUNTIME_LEGACY_ENTRY RUNTIME_URL
 readonly -a DEFAULT_BRANCHES=(main master)
 
 # ----------------------------------------------------------------------------------
@@ -164,9 +166,9 @@ runtime_worktree_kind() {
 }
 
 runtime_require_entry() {
-    local dir entry real root
+    local dir entry real root entry_rel="${1:-$RUNTIME_ENTRY}"
     dir=$(runtime_dir)
-    entry=${REPO_DIR}/${RUNTIME_ENTRY}
+    entry=${REPO_DIR}/${entry_rel}
     [[ -f $entry && ! -L $entry ]] || die "Runtime entry is missing" "Path: ${entry}"
     real=$(realpath -- "$entry") || die "Runtime entry is not a real file" "Path: ${entry}"
     root=$(realpath -- "$dir") || die "Runtime path is not a real directory" "Path: ${dir}"
@@ -240,7 +242,7 @@ ensure_runtime() {
         tree)
             [[ -d $dir && -O $dir ]] || die \
                 "Runtime directory is missing or not owned by you" "Path: ${dir}"
-            runtime_require_entry
+            runtime_require_entry "$RUNTIME_LEGACY_ENTRY"
             ;;
         gitlink)
             recorded=$(git -C "$REPO_DIR" config -f .gitmodules --get "submodule.${RUNTIME_PATH}.url" 2>/dev/null || true)

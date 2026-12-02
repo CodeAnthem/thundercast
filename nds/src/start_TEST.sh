@@ -51,8 +51,9 @@ _start_fixture() {
     export GIT_CONFIG_VALUE_0=always
 
     git init -q -b main "$_start_fix/foundry"
-    printf '#!/bin/bash\nprintf foundry\\n\n' >"$_start_fix/foundry/essentials.sh"
-    chmod +x "$_start_fix/foundry/essentials.sh"
+    mkdir -p -- "$_start_fix/foundry/src"
+    printf '#!/bin/bash\nprintf foundry\\n\n' >"$_start_fix/foundry/src/essentials.sh"
+    chmod +x "$_start_fix/foundry/src/essentials.sh"
     _start_commit "$_start_fix/foundry" "foundry"
     _start_foundry_sha=$(git -C "$_start_fix/foundry" rev-parse HEAD)
 
@@ -119,7 +120,7 @@ suite_start_fresh_and_update() {
     local got
     got=$(git -C "$_start_dir/utilities/essentials" rev-parse HEAD)
     [[ $got == "$_start_foundry_sha" ]] || _start_fail "pin is ${got}"
-    [[ -f $_start_dir/utilities/essentials/essentials.sh && ! -L $_start_dir/utilities/essentials/essentials.sh ]] \
+    [[ -f $_start_dir/utilities/essentials/src/essentials.sh && ! -L $_start_dir/utilities/essentials/src/essentials.sh ]] \
         || _start_fail "entry is not a regular file"
     [[ ! -e $_start_dir/utilities/bashTestSuite/.git ]] || _start_fail "BashProbe was initialized"
     _start_run --no-exec
@@ -152,12 +153,12 @@ suite_start_refuses_dirty() {
     _start_bad=0
     _start_fixture
     _start_run --no-exec
-    printf 'dirt\n' >>"$_start_dir/utilities/essentials/essentials.sh"
+    printf 'dirt\n' >>"$_start_dir/utilities/essentials/src/essentials.sh"
     _start_run --no-exec
     [[ $_start_rc -eq 1 ]] || _start_fail "dirty submodule exited ${_start_rc}"
     [[ $_start_err == *"will not delete"* ]] || _start_fail "dirty submodule gave no keep instruction"
-    [[ $(< "$_start_dir/utilities/essentials/essentials.sh") == *dirt* ]] || _start_fail "dirty edit was removed"
-    git -C "$_start_dir/utilities/essentials" checkout -q -- essentials.sh
+    [[ $(< "$_start_dir/utilities/essentials/src/essentials.sh") == *dirt* ]] || _start_fail "dirty edit was removed"
+    git -C "$_start_dir/utilities/essentials" checkout -q -- src/essentials.sh
     printf 'x\n' >"$_start_dir/utilities/essentials/untracked.txt"
     _start_run --no-exec
     [[ $_start_rc -eq 1 ]] || _start_fail "untracked runtime file exited ${_start_rc}"
@@ -256,7 +257,7 @@ suite_start_parent_untracked_and_reset() {
     [[ -f $_start_dir/stray.txt ]] || _start_fail "parent untracked file was deleted"
     [[ $_start_err == *"Untracked"* ]] || _start_fail "parent untracked file was not reported"
 
-    printf '#!/bin/bash\nprintf other\\n\n' >"$_start_fix/foundry/essentials.sh"
+    printf '#!/bin/bash\nprintf other\\n\n' >"$_start_fix/foundry/src/essentials.sh"
     _start_commit "$_start_fix/foundry" "other"
     local other
     other=$(git -C "$_start_fix/foundry" rev-parse HEAD)

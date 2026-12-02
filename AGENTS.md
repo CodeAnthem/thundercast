@@ -30,9 +30,9 @@
 
 ## Library submodules
 
-`utilities/essentials` is BashFoundry. `utilities/bashTestSuite` is BashProbe. Both are pinned submodules of this repository. The production pins are BashFoundry `v0.1.0` (`1e75e1f6caf9da178fa636140788e24fb2e9541a`) and BashProbe `v0.2.0` (`cfe78164efcf1d09bd40ac5683a58c21516952e0`). A live install initializes BashFoundry only.
+`utilities/essentials` is BashFoundry. `utilities/bashTestSuite` is BashProbe. Both are pinned submodules of this repository. This checkout pins published BashFoundry `v0.2.0` `4b95ff24044dbdda32c15b208d2d2796a5e9e129` and published BashProbe `v0.3.0` `bbfbd9207084f075afc4057085cbfbccd55064a9`. A live install initializes BashFoundry only.
 
-`git archive` and GitHub source archives do not contain submodule files. An archive of this repository has no `utilities/essentials/essentials.sh` and is not an install source. Clone with `git clone --recurse-submodules`, or run `nds/start.sh`, which fetches the pinned BashFoundry commit.
+`git archive` and GitHub source archives do not contain submodule files. An archive of this repository has no `utilities/essentials/src/essentials.sh` and is not an install source. Clone with `git clone --recurse-submodules`, or run `nds/start.sh`, which fetches the pinned BashFoundry commit.
 
 Read the submodule's own `AGENTS.md` before editing that library. Branch inside the submodule, not on a detached pin:
 

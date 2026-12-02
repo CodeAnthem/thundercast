@@ -52,12 +52,12 @@ _demo_load() {
         [CHROME_FOOTER_FG]="white"
     )
 
-    # shellcheck source=../essentials.sh
-    source "${essentials}/essentials.sh" || {
+    # shellcheck source=../src/essentials.sh
+    source "${essentials}/src/essentials.sh" || {
         echo "Failed to source essentials.sh" >&2
         exit 1
     }
-    essentials_loadEssentials || {
+    essentials_init || {
         echo "Failed to load essentials modules" >&2
         exit 1
     }
