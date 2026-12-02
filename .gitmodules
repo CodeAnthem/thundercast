@@ -1,0 +1,6 @@
+[submodule "utilities/essentials"]
+	path = utilities/essentials
+	url = https://github.com/CodeAnthem/bash-foundry.git
+[submodule "utilities/bashTestSuite"]
+	path = utilities/bashTestSuite
+	url = https://github.com/CodeAnthem/bash-probe.git

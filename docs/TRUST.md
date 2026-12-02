@@ -6,7 +6,7 @@ NDS runs with **root privileges** (via `sudo` from the **`nixos`** live-ISO user
 
 | Step | What happens |
 |------|----------------|
-| **`nds/start.sh`** | Clones or refreshes this repo under `/tmp/<repo-name>`, optionally warns about untracked files, then runs `nds/src/app/main.sh` |
+| **`nds/start.sh`** | Clones or refreshes this repo under `/tmp/thundercast`, checks out the pinned BashFoundry submodule only, warns about untracked parent files, then runs `nds/src/app/main.sh` |
 | **`nds/src/app/main.sh`** | Loads shell libraries, shows the configuration menu, partitions the target disk, and runs `nixos-install` |
 
 This repository contains **no cluster secrets**, no private keys, and no org-specific credentials. LUKS keys are generated at install time; NDS packs them with your config and logs into a zip under `/home/nixos/` (and shows `scp` / `ssh` copy commands with your machine's IP). Copy the package before reboot.
@@ -17,24 +17,17 @@ This repository contains **no cluster secrets**, no private keys, and no org-spe
 2. **Clone without installing** — download only, then inspect:
    ```bash
    curl -sSL https://raw.githubusercontent.com/CodeAnthem/thundercast/main/nds/start.sh | bash -s -- --no-exec
-   ls /tmp/thundercast   # or /tmp/<NDS_REPO_NAME> when using a fork
+   ls /tmp/thundercast
    ```
-3. **Manual steps** — clone with git and run `sudo bash nds/src/app/main.sh` yourself when you are satisfied.
-4. **CI** — path-filtered per product: [essentials](../.github/workflows/essentials-selftest.yml) / [bashTestSuite](../.github/workflows/bashTestSuite-selftest.yml), plus matching `*-shellcheck` workflows, and `tcast-*` / `fleet-*`. NDS selftest is parked (nds mid-refactor); NDS ShellCheck still runs. Run the same locally before opening a PR. Operator backlog: [nds/docs/TODO.md](../nds/docs/TODO.md).
+3. **Manual steps** — clone with `git clone --recurse-submodules` and run `sudo bash nds/src/app/main.sh` yourself when you are satisfied. A GitHub source archive or `git archive` omits submodule files, so it has no `utilities/essentials/essentials.sh` and is not an install source.
+4. **CI** — the product workflows under `.github/workflows/` are disabled with `if: false`. They are not required checks. Run the product self-tests locally before opening a PR. Operator backlog: [nds/docs/TODO.md](../nds/docs/TODO.md).
 
 ## Forks and renamed repositories
 
-There is **no GitHub variable** available to a `curl | bash` one-liner at runtime. To point at a different remote:
-
-```bash
-export NDS_REPO_URL='https://github.com/you/your-fork.git'
-curl -sSL https://raw.githubusercontent.com/you/your-fork/main/nds/start.sh | bash
-```
-
-When you run `nds/start.sh` from a git checkout, it uses `git remote.origin.url` automatically. You can also set `NDS_REPO_NAME` to change the `/tmp` directory name.
+`nds/start.sh` does not read `NDS_REPO_URL`, `NDS_REPO_NAME`, the caller environment, or `remote.origin.url`. The repository URL, the runtime URL, and `/tmp/thundercast` are fixed in the script. A fork has to change those assignments. There is no environment override.
 
 ## Supply-chain hygiene
 
 - Prefer cloning over piping when you are unsure.
 - Use `--no-exec` to fetch the tree without starting the installer.
-- If `nds/start.sh` reports untracked files in `/tmp/<repo>`, treat that as suspicious — the script can offer to delete them before continuing.
+- If `nds/start.sh` reports untracked files in `/tmp/thundercast`, treat that as suspicious — the script can offer to delete them before continuing.
